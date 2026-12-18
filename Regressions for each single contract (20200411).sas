@@ -124,7 +124,10 @@ run;
 	data test;
 		set test;
 /*		TotalActivity = TradeA+TradeB+CancelVolA+CancelVolB+NewA+NewB;*/
-		if sequence < &n. then Volatility = . and VWVolatility = .;
+		if sequence < &n. then do;
+			Volatility = .;
+			VWVolatility = .;
+		end;
 		if workday = 1
 		and (groups30 > 17 and groups30 < 31)
 	/*	and groups30 < 33*/
